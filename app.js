@@ -67,7 +67,7 @@ function vToday(){
   <h2>${sun?"Dimanche, repos ou immersion légère":nd===5?"Programme du jour terminé, ¡bravo!":`Ton programme de ce ${JOURS[new Date().getDay()]}`}</h2>
   ${dayMode()}${isShort()?shortHTML():`<p class="soft">${sun?"Écoute une chanson espagnole ou joue un peu. Le reste est facultatif aujourd'hui.":`${S.profile.min||75} minutes en cinq activités. Elles se cochent quand tu les fais ici ; coche toi-même ce que tu fais ailleurs.`}</p>
   <ul class="tasks">${p.map(x=>`<li><button type="button" class="tick" data-a="tick:${x.k}" aria-pressed="${!!done[x.k]}" aria-label="${ACTN[x.k]} : ${done[x.k]?"fait":"à faire"}">${ico("ok")}</button><div class="${done[x.k]?"done":""}"><b>${x.t[0]}</b> · ${x.min} min${x.focus&&!sun?' · <span style="color:var(--bou);font-weight:700">priorité du jour</span>':""}<br>${esc(x.t[1])}</div><a class="btn ghost" href="${x.t[2]}">${x.t[3]}</a></li>`).join("")}</ul>`}</section>
-  ${installHTML()}${alsoHTML()}
+  ${installHTML()}${gHome()}${alsoHTML()}
   <section class="band sunb"><div class="two"><div><h2>Envie d'une pause ?</h2><p>Six jeux avec tes mots, ou une chanson de Violetta ou de Shakira à travailler.</p><p class="row"><a class="btn" href="#jeux">Choisir un jeu</a><a class="btn ghost" href="#musica">Écouter une chanson</a></p></div>
   <div>${sat?`<h2>Samedi, c'est bilan</h2><p>Qu'as-tu appris ? Qu'est-ce qui reste difficile ? Regarde ta semaine et choisis la suite.</p><a class="btn" href="#progres">Faire mon bilan</a>`:`<h2>Envie de parler ?</h2><p>Choisis un rôle dans un dialogue : l'appli lit l'autre personne, et toi tu réponds à voix haute.</p><a class="btn" href="#sol">Jouer un rôle</a>`}</div></div></section>`);
 }
@@ -322,4 +322,4 @@ $("#logo-sol").innerHTML=solSVG();
 dic=SR?makeMic():null;
 document.body.classList.toggle("nomic",!dic);
 if(!hasVoice())document.body.classList.add("novoice");
-connect();instShow();render();
+connect();gLink();instShow();render();
