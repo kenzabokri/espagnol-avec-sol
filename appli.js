@@ -1,5 +1,5 @@
 /* La version à installer : micro du téléphone, jeux de rôle, relecture des textes, bilan, sauvegarde, installation.
-   Aucun service d'IA, aucune clé, aucun compte : tout se passe dans l'appareil. Fichier identique dans les deux applis.
+   Tout se passe dans l'appareil ; le prof IA facultatif est à part, dans gemini.js. Fichier identique dans les deux applis.
    Progression ajoutée : S.progress.role = {id:{q:meilleur score sur 100,n:essais}}. */
 const PW=KL==="es"
  ?{id:"espagnol-avec-sol",lang:()=>esLang(),nom:"espagnol",bravo:"¡Muy bien!",presque:"Casi…",essai:"¡Hola! ¿Qué tal? Me llamo Sol.",voix:"espagnole",
@@ -40,6 +40,7 @@ const roleRec=id=>S.progress.role?.[id]||{};
 const roleName=id=>LBY[id].l.t;
 function vSpeak(){
   const id=view.slice(1).join("-"),x=LBY[id];
+  if(id==="libre")return gChat();
   if(x?.dia)return vRole(id);
   R.role=null;
   const nl=nextLesson(),t=nextTheme(),n=Object.keys(S.progress.role||{}).length;
@@ -47,6 +48,7 @@ function vSpeak(){
   put(`<section class="band"><h1>Parle, joue un rôle</h1><p class="lead">Choisis un dialogue et un personnage. L'appli lit l'autre personne, et toi tu réponds à voix haute.</p>
   <p class="row"><a class="btn" href="#${CHATKEY}-${nl.id}">Le dialogue de ma leçon</a><a class="btn ghost" href="#${CHATKEY}-${t.kid}">${esc(t.t)}</a></p>
   <p class="ifnomic soft">Le micro n'est pas disponible dans ce navigateur : dis ta réplique à voix haute, puis vérifie-la. Avec Chrome, ta voix sera reconnue.</p>${n?`<p class="soft">${n} ${plur(n,"scène")} ${n>1?"jouées":"jouée"}.</p>`:""}</section>
+  ${gCard()}
   <section class="band pinkb"><h2>Dans la vie quotidienne</h2><p class="lchips">${THEMES.map(k=>chip(k.kid)).join("")}</p></section>
   <section class="band"><h2>Les dialogues des leçons</h2>${CH.map(c=>`<article class="lch"><div><h3><span class="tag" style="background:${COL[c.lv]}">${c.lv}</span> ${c.n}. ${esc(c.t)}</h3></div><p class="lchips">${LES.filter(l=>l.c===c).map(l=>chip(l.id)).join("")}</p></article>`).join("")}</section>`);
 }
@@ -55,7 +57,7 @@ function vRole(id){
   const head=`<section class="lhead band" style="background:${COL[x.lv]}"><a href="#${CHATKEY}">Toutes les scènes</a><h1>${esc(roleName(id))}</h1><p class="lead"><span lang="${KL}">${esc(x.l[KL])}</span> · ${x.lv}</p></section>`;
   if(!z){put(`${head}<section class="band"><h2>Qui veux-tu jouer ?</h2><p>Tu verras le sens de ta réplique en français. À toi de la dire en ${PW.nom}, avec tes mots ou avec le modèle.</p>
     <p class="row">${who.map((w,i)=>`<button type="button" class="btn ${i?"ghost":""}" data-a="role:${i}:${id}">${esc(w)} <small>${x.dia.filter(d=>d.who===w).length} ${plur(x.dia.filter(d=>d.who===w).length,"réplique")}</small></button>`).join("")}</p>
-    <p class="soft">Pas encore prête ? <a href="${lref(id,"dialogue")}">Relis d'abord le dialogue</a>.</p>${roleRec(id).q!=null?`<p>Ton meilleur score : <b>${roleRec(id).q} %</b></p>`:""}</section>`);return}
+    <p class="soft">Pas encore prête ? <a href="${lref(id,"dialogue")}">Relis d'abord le dialogue</a>.</p>${gOn()?`<p><button type="button" class="btn ghost" data-a="gtalk:${id}">En parler avec ${KPROF}</button></p>`:""}${roleRec(id).q!=null?`<p>Ton meilleur score : <b>${roleRec(id).q} %</b></p>`:""}</section>`);return}
   put(`${head}<section class="band"><div id="role"></div></section>`);roleDraw();
 }
 function roleDraw(){
@@ -118,7 +120,7 @@ const CRIT=[[0,"Vide ou hors sujet"],[1,"Quelques mots justes"],[2,"On me compre
 function examSelf(c,L){
   const part=(k,t,own,cons)=>`<div><h2>${t}</h2><p class="soft">${esc(cons)}</p>${norm(own)?`<div class="panel"><p lang="${KL}" class="mytxt">${esc(own)}</p></div>${k==="w"?reread("",own).html:""}
     <div class="opts crit" role="group" aria-label="Ta note">${CRIT.map(([v,l])=>`<button type="button" data-a="exself:${c.n}:${k}:${v}" aria-pressed="${L.me?.[k]===v}"><b>${v}</b> ${l}</button>`).join("")}</div>`:`<p class="panel bad">Tu n'as rien rendu : 0 sur 3.</p>`}</div>`;
-  return `<h2>À toi de corriger la fin</h2><p class="lead">Compare ton texte au modèle, puis choisis la phrase qui te ressemble. Sois juste avec toi : ni trop sévère, ni trop gentille.</p>
+  return `${gExamBox(c.n)}<h2>À toi de corriger la fin</h2><p class="lead">Compare ton texte au modèle, puis choisis la phrase qui te ressemble. Sois juste avec toi : ni trop sévère, ni trop gentille.</p>
   <div class="panel sunb"><h3 style="margin-top:0">Un modèle pour l'écrit</h3><p lang="${KL}">${sayBtn(c.model,"Écouter le modèle")} ${esc(c.model)}</p></div>
   <div class="two">${part("w","Ton écrit",L.w,c.write)}${part("s","Ton oral",L.s,c.speak)}</div><p style="margin-top:22px"><button type="button" class="btn" data-a="exdone:${c.n}">Valider mes notes</button></p>`}
 function gradeExam(n){
@@ -175,10 +177,10 @@ function vAppli(){
    <p class="soft">Le micro a besoin d'Internet, et c'est ton navigateur qui transforme ta voix en texte. L'appli ne garde aucun son.</p></div></div></section>
   <section class="band pinkb"><h2>Ma progression</h2><p>Elle est enregistrée automatiquement sur cet appareil, et nulle part ailleurs. Si tu changes de téléphone ou si tu effaces les données du navigateur, seule une sauvegarde peut la ramener.</p>
   <p class="row"><button type="button" class="btn" data-a="savefile">Enregistrer une sauvegarde</button>${navigator.canShare?.({files:[new File(["{}"],"a.json",{type:"application/json"})]})?`<button type="button" class="btn ghost" data-a="sharefile">L'envoyer</button>`:""}<label class="btn ghost file">Ouvrir une sauvegarde<input type="file" id="restf" accept=".json,application/json,text/plain"></label></p><div id="restq" role="status"></div>${LS.get("avant")?.profile?.done?`<p class="small"><button type="button" class="link" data-a="undo">Revenir à la progression d'avant la dernière ouverture</button></p>`:""}</section>
-  <section class="band"><h2>Sans IA</h2><p class="prose">Cette version ne contient pas d'intelligence artificielle : pas de compte, pas de tokens, rien à payer. L'appli corrige toute seule les quiz, les dictées et la plus grande partie des examens. Pour tes textes, elle repère les accents et la ponctuation, et tu fais la dernière relecture avec un modèle ou une liste.</p><p class="soft small">Version ${document.documentElement.dataset.v||"locale"}. <a href="#bienvenue">Changer mes réglages</a></p></section>`);
+  ${gSettings()}`);
 }
 document.addEventListener("change",e=>{if(e.target.id==="restf"&&e.target.files[0])e.target.files[0].text().then(restore)});
-if(synth)synth.onvoiceschanged=()=>{if(view[0]==="appli"&&!$("#restq")?.innerHTML)vAppli()};
+if(synth)synth.onvoiceschanged=()=>{if(view[0]==="appli"&&!$("#restq")?.innerHTML&&!$("#gkey")?.value&&!$("#gtest")?.innerHTML)vAppli()};
 
 /* ---------- Actions ---------- */
 const APACT={
@@ -191,9 +193,10 @@ const APACT={
   listen({auto:true,onText:t=>{h.textContent=t},onEnd:t=>{if(R.role!==z||!h.isConnected)return;if(!t){h.textContent="Je n'ai rien entendu. Rapproche-toi du micro et réessaie.";return}
    if(similar(d[KL],t)>=.6){toast(PW.bravo);return roleStep(z.tries>1?0:1)}
    z.tries++;z.show=true;z.msg=`${diffWords(d[KL],t)} <b>${z.tries>1?"Encore un essai, ou continue.":"Presque. Réécoute, puis réessaie."}</b>`;roleDraw()}})},
- correct:a=>{const i=a.lastIndexOf(":"),id=a.slice(0,i),k=a.slice(i+1),f=`${k}-${id}`,txt=$("#"+CSS.escape(f)).value.trim();
+ correct:(a,b)=>{const i=a.lastIndexOf(":"),id=a.slice(0,i),k=a.slice(i+1),f=`${k}-${id}`,txt=$("#"+CSS.escape(f)).value.trim();
   if(txt.split(/\s+/).length<3){toast("Écris au moins une phrase, même toute simple.");return}
-  const box=$("#corr-"+CSS.escape(f));box.innerHTML=selfBox(id,k,txt);box.scrollIntoView({block:"nearest",behavior:"smooth"})},
+  const box=$("#corr-"+CSS.escape(f));if(gOn())return gCorrect(id,k,txt,box,b);
+  box.innerHTML=selfBox(id,k,txt);box.scrollIntoView({block:"nearest",behavior:"smooth"})},
  selfnote:a=>{const [n,k,...r]=a.split(":"),id=r.join(":"),f=`${k}-${id}`,x=$("#"+CSS.escape(f)).value.trim(),c={auto:1,note:+n};
   S.notebook.txt=[{id:f,t:day(),x:x.slice(0,4000),c},...S.notebook.txt.filter(t=>t.id!==f)].slice(0,30);
   reread(id,x).acc.slice(0,4).forEach(([g,r])=>noteErr("Dans ton texte",g,r,"Regarde bien l'orthographe et les accents.",id));

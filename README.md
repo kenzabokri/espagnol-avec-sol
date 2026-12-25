@@ -12,9 +12,10 @@ Cours d'espagnol de A1 à B2 pour francophones : leçons, voix, dictées, jeux d
 
 ## À savoir
 
-- Pas d'intelligence artificielle, pas de clé, pas de compte. Rien à payer.
+- Pas de compte, rien à payer.
+- Sol, le prof IA, est facultatif. Pour l'activer, colle ta propre clé gratuite de Google AI Studio dans Progrès, « Installer, sauvegarder, régler la voix ». La clé reste dans ton appareil : ne la mets jamais dans ce projet. Google réserve cette offre aux 18 ans et plus et peut utiliser les messages envoyés.
 - La progression reste dans l'appareil. Pense à enregistrer une sauvegarde depuis Progrès, puis « Installer, sauvegarder, régler la voix ».
-- Le micro et les liens YouTube ont besoin d'Internet. Tout le reste marche hors connexion.
+- Le micro, le prof IA et les liens YouTube ont besoin d'Internet. Tout le reste marche hors connexion.
 - Les chansons sont des titres, des mots et des exercices : aucune parole n'est reproduite.
 
 Site statique, sans outil de construction. Polices sous licence SIL OFL 1.1, textes de licence dans `polices/`.
