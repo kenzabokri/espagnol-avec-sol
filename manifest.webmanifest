@@ -1,0 +1,104 @@
+{
+ "id": "/espagnol-avec-sol/",
+ "name": "Espagnol avec Sol",
+ "short_name": "Espagnol avec Sol",
+ "description": "Cours d'espagnol de A1 à B2 pour francophones : leçons, voix, dictées, jeux de rôle parlés, cartes, jeux, chansons et une histoire en 16 épisodes. Marche sans Internet.",
+ "lang": "fr",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0f6fba",
+ "theme_color": "#ffffff",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icones/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/masque-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icones/masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "icones/ecran-1.png",
+   "sizes": "750x1500",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Le programme du jour"
+  },
+  {
+   "src": "icones/ecran-2.png",
+   "sizes": "750x1500",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Un dialogue à jouer"
+  },
+  {
+   "src": "icones/ecran-3.png",
+   "sizes": "750x1500",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "L'histoire à suivre"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Mes 10 minutes",
+   "url": "./#dix",
+   "icons": [
+    {
+     "src": "icones/icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png",
+     "purpose": "any"
+    }
+   ]
+  },
+  {
+   "name": "Mes cartes",
+   "url": "./#cartes",
+   "icons": [
+    {
+     "src": "icones/icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png",
+     "purpose": "any"
+    }
+   ]
+  },
+  {
+   "name": "Mes erreurs",
+   "url": "./#erreurs",
+   "icons": [
+    {
+     "src": "icones/icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png",
+     "purpose": "any"
+    }
+   ]
+  }
+ ]
+}
